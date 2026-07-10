@@ -1,0 +1,28 @@
+services:
+     app:
+          container_name: app
+          build:
+               context: .
+               dockerfile: Dockerfile
+          volumes: 
+               - ./app:/var/www/html
+               - ./logs:/var/log/apache2/
+          ports:
+               - 8080:80
+               - 8000:8000
+     mysql:
+          image: mysql:latest
+          container_name: mysql
+          restart: unless-stopped
+          environment:
+            MYSQL_DATABASE: 'db'
+            # So you don't have to use root, but you can if you like
+            MYSQL_USER: 'user'
+            # You can use whatever password you like
+            MYSQL_PASSWORD: 'password'
+            # Password for root access
+            MYSQL_ROOT_PASSWORD: 'password'
+          ports:
+            - '3306:3306'
+          volumes:
+            - ./mysql:/var/lib/mysql
