@@ -10,6 +10,8 @@ class HelloController extends AbstractController
     #[Route('/hello-world', name: 'hello_world', methods:['GET'])]
     public function helloWorld(): Response
     {
-      return new Response('hello world', 200);
+        return $this->render('hello.html.twig', [
+            'name' => 'Mr Mxyztplk',
+        ]);
     }
 }
