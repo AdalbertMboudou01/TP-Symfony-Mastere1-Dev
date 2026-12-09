@@ -1,0 +1,9 @@
+# Données MySQL du conteneur (contient aussi des clés privées)
+/mysql/*
+!/mysql/.gitkeep
+
+# Logs Apache
+/logs/*
+!/logs/.gitkeep
+
+.DS_Store
